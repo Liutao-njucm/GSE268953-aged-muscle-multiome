@@ -183,9 +183,7 @@ for (ct in cts) {
     G[is.na(G)] <- 0; P[is.na(P)] <- 0
     R <- (G %*% t(P)) / (n - 1)
     rm(G, P); invisible(gc())
-    # extract pair entries (rows of R follow gene.sym[g.rows] order = gu order
-    # only if gu matches; use explicit matching against rownames)
-    rownames(G) <- NULL
+    # extract pair entries (rows of R follow gene.sym[g.rows] order)
     gsym.rows <- gene.sym[g.rows]
     g.pos <- match(px$gene, gsym.rows)
     p.pos <- match(px$peak_id, pu)
