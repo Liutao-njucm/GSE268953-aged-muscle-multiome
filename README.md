@@ -1,6 +1,7 @@
-# Analysis code — Circadian repressor collapse and primed senescence enhancers in the aged human muscle fibro-adipogenic niche
+# Analysis code — Circadian repressor collapse primes the aged muscle niche
 
-Code accompanying the manuscript submitted to *BMC Medical Genomics*.
+Analysis code for the manuscript of the same title; citation details will be added once the
+article is published.
 
 The study integrates single-nucleus ATAC and RNA sequencing of human hamstring muscle
 from five young and five aged male donors (GSE268953) to ask which regulatory elements
@@ -50,3 +51,20 @@ Code: MIT (`LICENSE`). Processed tables in the manuscript: CC BY 4.0.
 
 Tao Liu, School of Chinese Medicine, Nanjing University of Chinese Medicine —
 njzyywhx@126.com
+
+
+## Revision round 2 (v1.1.0)
+
+scripts/03_revision_rev2/ contains all analyses added in response to Reviewer 2:
+
+- 01/01b: circadian-phase sensitivity and NR1D1/ARNTL ratio adjustment
+- 02/09: power-aware complete-coupling null (500 simulations) + Figure S6
+- 03: peak-support threshold sensitivity (tiers 10/8/6/4)
+- 04/04b/04c + chromvar_kernel.cpp: unified chromVAR (single 45,709-peak set, 25 shared backgrounds, exact Rcpp kernel, max |diff| 2.2e-16 vs R reference)
+- 05: clock motif-family clustering (redundancy-merged)
+- 06-08: revised Figure 2B/2C/4C panels
+- 10/11: Figure S7 sensitivity trio and 600-dpi panel re-rendering
+- 14: LinkPeaks-style correlation-based peak-gene links (paired multiome)
+- 15: mouse proteome concordance with curated MGI 1:1 orthologues
+- 16-18: single-threshold (padj < 0.05) coupling, regulatory chain and panels
+- 19: supplementary tables for reviewer-requested metadata

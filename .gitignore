@@ -1,0 +1,18 @@
+# data and results are not tracked
+data/
+results/
+*.rds
+*.h5ad
+*.h5
+*.qs
+*.RData
+
+# logs and scratch
+*.log
+Rplots.pdf
+.Rhistory
+.Rproj.user/
+__pycache__/
+*.pyc
+tmp*/
+.venv/

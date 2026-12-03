@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite the associated article."
-title: "Analysis code for: Circadian repressor collapse and primed senescence enhancers in the aged human muscle fibro-adipogenic niche"
+title: "Analysis code for: Circadian repressor collapse primes the aged muscle niche"
 type: software
 authors:
   - family-names: Wang
@@ -10,5 +10,7 @@ authors:
     given-names: Tao
     affiliation: "School of Chinese Medicine, Nanjing University of Chinese Medicine"
 year: 2026
-version: 1.0.0
+version: 1.1.0
+doi: 10.5281/zenodo.23992861
+repository-code: "https://github.com/Liutao-njucm/GSE268953-aged-muscle-multiome"
 license: MIT

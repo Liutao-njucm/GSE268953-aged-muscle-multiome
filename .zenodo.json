@@ -1,0 +1,37 @@
+{
+  "title": "Analysis code for: Circadian repressor collapse primes the aged muscle niche",
+  "upload_type": "software",
+  "description": "Analysis code for a single-nucleus multiome (ATAC + RNA) study of human skeletal muscle ageing. The code processes GSE268953 (five young and five aged male donors), calls differentially accessible regions and differentially expressed genes at donor level, computes chromVAR motif activity and transcription-factor regulon scores, and renders all figures. Raw data are public; every external dataset is listed with its accession in docs/DATA_SOURCES.md. v1.1.0 adds all reviewer-round-2 scripts (unified chromVAR with C++ kernel, phase adjustment, power-aware null, peak-filter sensitivity, motif-family clustering, LinkPeaks-style correlation links, single-threshold coupling, curated mouse-proteome orthologue mapping).",
+  "creators": [
+    {
+      "name": "Wang, Haixiang",
+      "affiliation": "Department of Geriatrics, Affiliated Hospital of Integrated Traditional Chinese and Western Medicine, Nanjing University of Chinese Medicine"
+    },
+    {
+      "name": "Liu, Tao",
+      "affiliation": "School of Chinese Medicine, Nanjing University of Chinese Medicine"
+    }
+  ],
+  "license": "MIT",
+  "version": "1.1.0",
+  "language": "eng",
+  "access_right": "open",
+  "keywords": [
+    "sarcopenia",
+    "skeletal muscle ageing",
+    "single-nucleus multiome",
+    "chromatin accessibility",
+    "circadian clock",
+    "fibro-adipogenic progenitors",
+    "cellular senescence"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Liutao-njucm/GSE268953-aged-muscle-multiome",
+      "relation": "isSupplementTo",
+      "resource_type": "software",
+      "scheme": "url"
+    }
+  ],
+  "notes": "If you use this code, please cite the associated article."
+}
