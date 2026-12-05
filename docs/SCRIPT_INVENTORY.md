@@ -87,3 +87,53 @@ Each script writes one panel or one composed figure.
 | `68_figS5_lai_replication.py` | independent replication of clock repressor arm in Lai Nat 2024 |
 | `68b_figS5_600dpi.py` | 68_figS5_lai_replication.py --- independent replication of clock repressor arm in Lai Nat 2024 |
 | `80_fix_fig1c.R` | 重绘 Fig. 1C 面板：修正副标题中错误的 p 值 |
+
+### 03_revision_rev2 — revision-round analyses and figures
+
+All scripts added during the revision (reviewer responses R1–R3). Numbering follows the
+revision working log; `04d_diag_kernel*` and `diag_chromvar.R` are internal diagnostics for
+the C++ chromVAR kernel (04/04c).
+
+| Script | Purpose |
+|---|---|
+| `01_phase_sensitivity.R` | R2-M1: sampling-time phase sensitivity (non-collapsing anchor clock genes) |
+| `01b_ratio_phase_adjust.R` | R2-M1: phase adjustment using NR1D1/ARNTL ratio as per-donor proxy |
+| `02_power_simulation.R` | R2-M2: decomposition of the 90.4% "chromatin-primed" figure with honest denominators |
+| `03_peak_filter_sensitivity.R` | R2-M3: peak-filter (support threshold) sensitivity of DA results |
+| `04_unified_chromvar.R` | R2-M4: unified chromVAR via Rcpp C++ kernel (single peak set, shared background) |
+| `04b_unified_chromvar_downstream.R` | downstream re-analysis on unified chromVAR (clock/AP-1 donor-level tests) |
+| `04c_validate_kernel.R` | validate C++ kernel against slow R reference |
+| `04d_diag_kernel*.R`, `diag_chromvar.R` | internal kernel diagnostics |
+| `05_motif_family_rev2.R` | R2-M5: merge redundant motifs into TF families before interpretation |
+| `06_fig4c_family_bubble.R` | Fig 4C redraw: motif-family merged enrichment |
+| `07_fig2b_unified_heatmap.R` | Fig 2B redraw: aging-signature motif activity from unified chromVAR |
+| `08_fig2c_clock_deviation_dots.R` | Fig 2C replacement: clock-factor deviations at donor level in FAP |
+| `09_figS6_power_null.R` | new Fig S6: power-aware null model |
+| `10_figS7_sensitivity.R` | new Fig S7: sensitivity trio (threshold tiers, pooled nuclei, phase) |
+| `11_panels_600dpi_rev2.R` | re-render revised panels at 600 dpi |
+| `14_linkpeaks_correlation.R` | correlation-based peak-gene links (Table S19) alongside 100 kb nearest-gene |
+| `15_pxd043715_curated.py` | mouse proteome concordance with curated orthologue table |
+| `16_coupling_single_threshold.R` | coupling re-run under single DA threshold (padj < 0.05) |
+| `17_regchain_single_threshold.R` | regulatory chain re-run under single DA threshold |
+| `18_panels_single_threshold.R` | re-render 4 panels under single DA threshold |
+| `19_supp_tables_minor.py` | Table S18 gene-set members + Table S1 new sheet (R2 minor) |
+| `20_pooled_nuclei_sensitivity.R` | pooled-nuclei group-level sensitivity analysis |
+| `21_tables_S15_S16_S17.py` | build Tables S15 (power null), S16 (peak-support), S17 (pooled) |
+| `22_figS8_pooled.R` | Figure S8: pooled-nuclei sensitivity |
+| `23_fig4b_rev3.R` | R3: Fig 4a/4b rework + class relabel (Chromatin_closed) |
+| `23a_rename_class_S7.py` | R3: rename class in Table S7a/S7b |
+| `24_fontsize_minor3.R` | R3 minor: larger fonts in Fig 2b, 3c, 5c |
+| `25_model_rev3.py` | R3: Fig 5d working model, moderated causal wording |
+| `25_redraw_fig5d_v3.py` | R3: Fig 5d v3 rendering |
+| `26_rebuild_stale_tables.py` | final consistency pass: rebuild stale supplementary tables |
+| `27_build_supp_pdf_v2.py` | rebuild Supplementary Materials PDF (S1–S8 + Tables S1–S21 index) |
+| `28_repack_supplements.py` | repack Supplementary_Tables.zip / Supplementary_Materials_Genes.zip |
+| `29a_gene_name_map.py` | R1: symbol -> full gene name map via mygene (Table S21) |
+| `30_pathway_ORA.py` | R1: unbiased KEGG + Reactome over-representation (Table S20) |
+| `31_tables_S20_S21.py` | build Table_S20 / Table_S21 xlsx |
+| `32_response_reviewer1.py` | build Response_to_Reviewer1 letter |
+| `33_figure_S9.py` | Figure S9: pathway ORA dot matrix (up/down DEGs) |
+| `34_build_supp_pdf_v3.py` | supplementary PDF v3 rebuild |
+| `34_tss_proximal_fraction.py` | R2-M3 addendum: TSS-proximal peak coverage fraction (Table S1g) |
+| `35_add_s1g_tss.py` | R2-M3 addendum: add Table S1g and update index |
+| `chromvar_kernel.cpp` | Rcpp C++ chromVAR kernel source |
