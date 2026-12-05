@@ -68,3 +68,17 @@ scripts/03_revision_rev2/ contains all analyses added in response to Reviewer 2:
 - 15: mouse proteome concordance with curated MGI 1:1 orthologues
 - 16-18: single-threshold (padj < 0.05) coupling, regulatory chain and panels
 - 19: supplementary tables for reviewer-requested metadata
+
+Revision round 3 additions (same folder, same release):
+
+- 20/22: pooled-nuclei (merged-nuclei) sensitivity + Figure S8
+- 23/23a: Figure 4a/4b rework and "Chromatin_closed" class relabel (Reviewer 3)
+- 25/25_redraw: Figure 5d working model v3 (moderated causal wording)
+- 26-28: final consistency pass — stale-table rebuild, supplementary PDF and zip repack (Tables S1–S21)
+
+Reviewer 1 round additions (same folder, same release):
+
+- 29a-33: unbiased KEGG/Reactome pathway over-representation (Table S20) and
+  HGNC gene-nomenclature table (Table S21), with Figure S9
+- 34/35: TSS-proximal peak coverage fraction (Table S1g, descriptive)
+- 34_build_supp_pdf_v3: supplementary PDF with Tables S1–S21 index
