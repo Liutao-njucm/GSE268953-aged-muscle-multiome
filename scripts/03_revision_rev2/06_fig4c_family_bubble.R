@@ -41,6 +41,15 @@ d <- merge(d, fam.map, by = "ids")
 d <- merge(d, primary.tf, by = "label")
 d <- merge(d, tf.lfc, by.x = "tf", by.y = "gene", all.x = TRUE)
 d[, sig := fdr < 0.05]
+# static label placement: 5 fixed points -> fully deterministic (no repel)
+d[, lab_h := fcase(label %like% "^CEBP", 1,
+                   label %like% "^CLOCK:E-box", 0, default = 0.5)]
+d[, lab_v := fcase(label %like% "^CLOCK:E-box", 0.5, default = 0)]
+d[, lab_x := fcase(label %like% "^CEBP", odds_ratio - 0.09,
+                   label %like% "^CLOCK:E-box", odds_ratio + 0.06,
+                   default = odds_ratio)]
+d[, lab_y := fcase(label %like% "^CLOCK:E-box", -0.10,
+                   default = rna_lfc + 0.14)]
 
 p <- ggplot(d, aes(odds_ratio, rna_lfc)) +
   geom_hline(yintercept = 0, linetype = 2, colour = "grey40") +
@@ -49,8 +58,10 @@ p <- ggplot(d, aes(odds_ratio, rna_lfc)) +
   scale_colour_manual(values = c(`TRUE` = "#C0392B", `FALSE` = "grey55"),
                       labels = c(`TRUE` = "FDR < 0.05", `FALSE` = "ns"),
                       name = NULL) +
-  geom_text_repel(aes(label = paste0(label, " (OR=", round(odds_ratio, 2), ")")),
-                  size = 3.1, max.overlaps = 20, seed = 42) +
+  geom_text(aes(x = lab_x, y = lab_y,
+                label = paste0(label, " (OR=", round(odds_ratio, 2), ")"),
+                hjust = lab_h, vjust = lab_v),
+            size = 3.1, lineheight = 0.95) +
   scale_size_continuous(range = c(3, 9), name = "DA peaks with\nfamily motif") +
   labs(x = "Motif-family enrichment in FAP age-open enhancers (odds ratio)",
        y = "Primary TF mRNA change in aged FAP (log2FC)",

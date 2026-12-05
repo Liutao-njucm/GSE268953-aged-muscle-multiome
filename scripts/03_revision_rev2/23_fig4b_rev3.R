@@ -56,7 +56,8 @@ p2 <- ggplot(bar[!is.na(class)], aes(celltype, frac, fill = class)) +
   labs(x = NULL, y = "fraction of genes with a linked DA peak",
        title = "Chromatin-transcriptome coupling classes") +
   theme_classic(11) + theme(axis.text.x = element_text(angle = 30, hjust = 1),
-                            legend.position = "top")
+                            legend.position = "top") +
+  guides(fill = guide_legend(nrow = 2, byrow = TRUE))
 ggsave(file.path(pan.dir, "coupling_class_fraction_600.png"), p2,
        width = 6.4, height = 4.2, dpi = DPI)
 cat("4b-left done\n")
@@ -87,8 +88,8 @@ p3 <- ggplot(bk[!is.na(cat3)], aes(celltype, frac, fill = cat3)) +
   geom_text(aes(label = sprintf("n = %d", tot), x = celltype, y = -0.045),
             data = tot, inherit.aes = FALSE, size = 3.1, colour = "grey30") +
   scale_fill_manual(values = cat3.pal, name = NULL, breaks = cat3.order) +
-  scale_y_continuous(labels = function(x) scales::percent(x), expand = c(0, 0)) +
-  coord_cartesian(ylim = c(0, 1)) +
+  scale_y_continuous(labels = function(x) scales::percent(x),
+                     expand = expansion(mult = c(0.07, 0))) +
   labs(x = NULL, y = "fraction of age-open-enhancer-linked genes",
        title = "Transcriptional outcome of age-open enhancers",
        subtitle = "Concordant up vs discordant down vs unchanged transcript") +
